@@ -1,0 +1,27 @@
+Block metric: n=6, k=3, m=9
+  3375 ordered metric triples, 384 legal draw histories
+  distinct FGC panels=8, uniform panels=20, all minimizers unique
+  costs=(15000, 29985, 29985, 29985, 29985, 29985, 29985, 29985, 29985), minimizer=0
+  winner indices in lexicographic panel order: 0 0 0 0 0 1 2 3 4 0 0 5 6 7 8 0 0 0 0 0
+  FGC=1999/1000, uniform=3499/2500, excess=2997/5000
+  uniform ceilings: paper=126/65, Lean=1919/960, formal margin=1/24000
+Block metric: n=8, k=4, m=17
+  15625 ordered metric triples, 6144 legal draw histories
+  distinct FGC panels=16, uniform panels=70, all minimizers unique
+  FGC=1999/1000, uniform=5374/4375, excess=26973/35000
+Block metric: n=9, k=3, m=28
+  50653 ordered metric triples, 4374 legal draw histories
+  distinct FGC panels=27, uniform panels=84, all minimizers unique
+  FGC=17491/7500, uniform=99973/70000, excess=189829/210000
+Block metric: n=10, k=5, m=33
+  79507 ordered metric triples, 122880 legal draw histories
+  distinct FGC panels=32, uniform panels=252, all minimizers unique
+  FGC=1999/1000, uniform=986/875, excess=1221/1400
+Manhattan agents as alternatives: n=6, k=3, m=6
+  216 ordered metric triples, 64 legal draw histories
+  distinct FGC panels=8, uniform panels=20, all minimizers unique
+  costs=(76, 84, 92, 74, 104, 98), minimizer=3
+  winner indices in lexicographic panel order: 0 0 0 0 3 4 5 3 5 0 3 4 5 3 5 0 3 3 3 3
+  FGC=187/148, uniform=206/185, excess=3/20
+Conditional swap counts verified for every 3 <= k < n <= 10
+PASS

@@ -1,0 +1,391 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={When Fair Greedy Capture Has Higher Distortion than Uniform Sortition},
+ pdfauthor={Yuanhongde Wang},pdfsubject={Metric social choice and sortition},
+ pdfkeywords={sortition, metric distortion, fair greedy capture, panel selection}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\SC}{\mathrm{SC}}
+\newcommand{\FG}{\mathrm{FGC}}
+\newcommand{\Un}{\mathrm{U}}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\ceilD}{H}
+\raggedbottom
+\title{When Fair Greedy Capture Has Higher Distortion\\than Uniform Sortition}
+\author{Yuanhongde Wang\thanks{AI assistance was used in developing the constructions and proofs, drafting the paper, and producing the verification artifacts. Section~\ref{sec:verification} specifies the scope of the checks.}\\[3pt]
+\small\href{https://orcid.org/0009-0002-0915-1481}{ORCID 0009-0002-0915-1481}}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Caragiannis, Micha and Peters (ICML 2024) ask whether Fair Greedy Capture
+always improves on uniform panel selection in ex-ante distortion. We give
+a negative answer both on a single instance and for the worst case at
+fixed counts. With six agents, three seats and nine alternatives, Fair
+Greedy Capture can have distortion $1.999$, while uniform selection has
+distortion at most $126/65$ on every such instance. For $n=bk$ agents,
+$b\ge2$ and $k\ge3$ seats, we determine the least number of alternatives
+for which the worst-case ratio equals the general fair bound $3-2/b$.
+It is $b^k+1$ for Fair Greedy Capture and $\binom nk+1$ for uniform
+selection. The lower bounds on the number of alternatives follow by
+tracking the slack in the fair bound when two panels choose the same
+alternative. A separate planar example uses the agents themselves as
+alternatives.
+\end{abstract}
+
+\section{The comparison}
+
+Let $N$ consist of $n$ agents and $C$ of $m$ alternatives in a common
+pseudometric $d$. For a panel $P$ of $k$ distinct agents put
+\[
+ s_P(a)=\sum_{i\in P}d(i,a),\qquad \SC(a)=s_N(a),\qquad
+ a_P\in\arg\min_{a\in C}s_P(a).
+\]
+Let $o$ minimize $\SC$, and put $R=\SC(o)>0$. A panel rule $A$ sees
+only agent distances. Its ratio on an instance and its ex-ante distortion
+at fixed counts are, respectively,
+\[
+ L_A(d)=\frac{\E_A\SC(a_P)}{R},\qquad
+ D_A(n,k,m)=\sup_d L_A(d).
+\]
+The bounds below are independent of how ties in minimization are resolved.
+For randomized tie rules one can condition on a table of choices, one
+per panel. If $R=0$, all agents coincide with $o$ and every panel
+minimizer has zero social cost.
+
+Uniform selection $\Un$ samples every $k$-subset with equal probability.
+We use Fair Greedy Capture ($\FG$) in the precise version of
+\cite[Algorithm~1]{CMP}, based on \cite{EM}. We need it only for
+$n=bk$, with integral $b\ge2$. Grow closed balls centered at remaining
+agents until one contains at least $b$ remaining agents. Take a block of
+$b$ from that ball, dropping excess boundary points. Draw one uniformly
+from the block and remove the entire block. Continue until no agents
+remain. This leaves no final sampling step. The ball choices may use
+previous draws, with each new draw uniform conditional on the chosen block.
+
+Caragiannis, Micha and Peters report lower empirical distortion for $\FG$
+and propose a universal comparison in \cite[\S\S7--8]{CMP}.
+We test even the weak inequality $L_{\FG}\le L_{\Un}$ and its analogue
+for $D$. Fixing $m$ matters. Theorems 2 and 3 of \cite{CMP} already
+determine the worst case with arbitrarily many alternatives for every
+fair rule, meaning one with all agent marginals $k/n$.
+
+\begin{theorem}\label{thm:main}
+Write $H=3-2k/n$ and $T=\binom nk$. For $3\le k<n$,
+\[
+ D_{\Un}(n,k,m)=H \quad\Longleftrightarrow\quad m\ge T+1.
+\]
+If $n=bk$ with integral $b\ge2$ and $k\ge3$, then
+\[
+ D_{\FG}(n,k,m)=H \quad\Longleftrightarrow\quad m\ge b^k+1.
+\]
+In particular $D_{\FG}>D_{\Un}$ for $b^k+1\le m\le T$.
+\end{theorem}
+
+\section{Forcing the expensive panels}\label{sec:construction}
+
+Partition $N$ into $k$ blocks of size $b$. A transversal takes exactly
+one agent from each block. Let $\calS$ be the $b^k$ transversals.
+Give each $S\in\calS$ an alternative $c_S$ in addition to $o$.
+The idea of an alternative tailored to each panel comes from the lower
+bound of \cite[Theorem~3]{CMP}. Here we restrict the family and force
+the capture rule to sample just that family.
+
+Choose $0<\varepsilon<1/(k+1)$. For distinct points set
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Pair & Distance\\
+\midrule
+Two agents in one block & $2-\varepsilon$\\
+Agents in different blocks & $2$\\
+Two alternatives & $2$\\
+Agent and $o$ & $1+\varepsilon$\\
+Agent $i$ and $c_S$ & $1$ if $i\in S$, otherwise $3-\varepsilon$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This is a metric. For a mixed triangle the two cross distances
+sum to at least $2$ and differ by at most $2-\varepsilon$.
+The remaining side lies in $[2-\varepsilon,2]$. Triangles within either
+class have all sides in that same interval. Larger $m$ can be accommodated
+by extra alternatives at distance $1+2\varepsilon$ from all agents
+and $2$ from other alternatives.
+
+Each $c_S$ has cost $k+(n-k)(3-\varepsilon)>n(1+\varepsilon)$,
+so $o$ uniquely minimizes social cost. On panel $S$, $c_S$ costs $k$.
+For $P\ne S$, the cost of $c_S$ is at least $k+2-\varepsilon>k(1+\varepsilon)$.
+Thus every transversal chooses its own alternative uniquely and all
+other panels choose $o$ uniquely. Each first eligible ball is a whole
+remaining block. Consequently the two ratios are
+\begin{equation}\label{eq:construct}
+ L_{\FG}=B_\varepsilon :=
+ \frac{k+(n-k)(3-\varepsilon)}{n(1+\varepsilon)},\qquad
+ L_{\Un}=1+\frac{b^k}{T}(B_\varepsilon-1).
+\end{equation}
+There are nontransversals, so the first ratio strictly exceeds the second.
+As $\varepsilon\downarrow0$, $B_\varepsilon\to H$.
+To attain the same limit for uniform selection at $m\ge T+1$, use
+all $k$-subsets as $\calS$ and put all inter-agent distances equal to $2$.
+This last construction works for arbitrary $n>k$ if $\varepsilon$ is
+also chosen below $2(n-k)/(2n-k)$, ensuring optimality of $o$.
+
+\paragraph{Six agents.}
+Take $b=2$, $k=3$ and $\varepsilon=1/2499$.
+Scaling by $2499$ gives within-pair distance $4997$, between-pair
+distance $4998$, and agent costs $2500$ for $o$ and $2499$ or $7496$
+for a transversal alternative. The optimum costs $15000$.
+The eight transversals elect alternatives of cost $29985$.
+The other twelve panels elect $o$. Hence
+\begin{equation}\label{eq:six}
+ L_{\FG}=\frac{1999}{1000},\qquad
+ L_{\Un}=\frac{3499}{2500}.
+\end{equation}
+A comparison on this metric alone leaves open how large $D_{\Un}$ is.
+We next show it is smaller than even the first ratio in \eqref{eq:six}.
+
+\section{What a repeated winner costs}\label{sec:gap}
+
+Write $r_i=d(i,o)$, $u_P=\sum_{i\in P}r_i$, $t_P=s_P(a_P)$,
+$D_P=d(o,a_P)$ and $\rho=(n-k)/k$. For each agent define
+\[
+ e_i(P)=
+ \begin{cases}
+ r_i+d(i,a_P)-D_P & i\in P,\\
+ r_i+D_P-d(i,a_P) & i\notin P .
+ \end{cases}
+\]
+All these errors are nonnegative by the triangle inequality.
+Denote the inside and outside sums by $I_P$ and $O_P$, respectively.
+Keeping the slack in the argument of \cite[Theorem~2]{CMP} gives
+\begin{align}
+ kD_P &=u_P+t_P-I_P\le 2u_P-I_P, \label{eq:radius}\\
+ \delta_P &:=R+2\rho u_P-\SC(a_P)
+ =(1+\rho)(u_P-t_P)+\rho I_P+O_P\ge0.\label{eq:delta}
+\end{align}
+Indeed, the outside cost is $R-u_P+(n-k)D_P-O_P$ and $t_P\le u_P$.
+For any fair rule, $\E u_P=kR/n$, so
+\begin{equation}\label{eq:mean}
+ L_A(d)=H-\frac{\E_A\delta_P}{R}.
+\end{equation}
+
+\begin{lemma}\label{lem:repeat}
+Let $r=\min_i r_i$ and $\beta=\min(1,\rho)$. Among panels with
+$\delta_P<\beta r$, winners are distinct and none is $o$.
+For $i,j\in P$ and a panel $Q$ with $i\in Q$, $j\notin Q$,
+\begin{equation}\label{eq:two}
+ 2(r_i+r_j)\le 2D_P+e_i(P)+e_j(P)+e_i(Q)+e_j(Q).
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $P\ne Q$ have the same winner and $h\in P\setminus Q$, then
+$2r_h=e_h(P)+e_h(Q)\le (\delta_P+\delta_Q)/\beta$.
+If $a_P=o$, then $\delta_P=2\rho u_P\ge\beta r$.
+For the second assertion, the winner of $Q$ gives
+$d(i,j)\ge d(j,a_Q)-d(i,a_Q)=r_i+r_j-e_i(Q)-e_j(Q)$.
+Routing via $a_P$ gives
+$d(i,j)\le2D_P-r_i-r_j+e_i(P)+e_j(P)$.
+Combining proves \eqref{eq:two}.
+\end{proof}
+
+\section{Uniform selection below its threshold}
+
+The first part of Lemma~\ref{lem:repeat} alone is insufficient because
+an agent can coincide with $o$. The second part controls the entire
+population from the radius of such an agent.
+
+\begin{theorem}\label{thm:uniform}
+For $3\le k<n$ and $1\le m\le T$, put
+\[
+ \alpha=\frac{T-m+1}{T},\qquad
+ A=\frac{(n-1)(k+2)}{4(k-1)(n-k)} .
+\]
+Then
+\[
+ D_{\Un}(n,k,m)\le H-\frac{1}{n\bigl(A+1/(\alpha\beta)\bigr)}.
+\]
+\end{theorem}
+\begin{proof}
+Let $G=\E_{\Un}\delta_P$. Lemma~\ref{lem:repeat} gives
+$G\ge\alpha\beta r$. Choose $h$ with $r_h=r$, let
+$z=(R-r)/(n-1)$, and condition on $h\in P$.
+Write $\E_h$ for this conditional experiment. Pick distinct $i,j$
+uniformly in order from $P\setminus\{h\}$. Pick $\ell$ uniformly
+outside $P$ and put $Q=P-\{j\}+\{\ell\}$, where the operations
+remove and insert the indicated elements.
+
+The triple $(Q,i,j)$ is uniform over triples with $h\in Q$,
+$i\in Q\setminus\{h\}$, $j\notin Q$. Indeed each such triple has
+exactly $k-2$ preimages, one for each $\ell\in Q\setminus\{h,i\}$.
+In particular $Q$ has the same law as $P$. Each of $i,j$ has marginal
+mean radius $z$ and $\E_h u_P=r+(k-1)z$.
+In \eqref{eq:two}, the two errors at $P$ have expected sum at most
+$2\E_h I_P/(k-1)$. Those at $Q$ have expected sum at most
+$\E_h I_P/(k-1)+\E_h O_P/(n-k)$. Using \eqref{eq:radius} now gives
+\begin{align*}
+ \frac{4}{k}(z-r)
+ &\le \left(\frac{3}{k-1}-\frac{2}{k}\right)\E_h I_P
+       +\frac{1}{n-k}\E_h O_P\\
+ &\le \frac{k+2}{(k-1)(n-k)}\E_h\delta_P
+ \le \frac{k+2}{(k-1)(n-k)}\frac{n}{k}G.
+\end{align*}
+The last step uses nonnegativity and $\Pr(h\in P)=k/n$.
+Consequently $R/n-r=(n-1)(z-r)/n\le AG$.
+Adding $r\le G/(\alpha\beta)$ proves the claimed bound by
+\eqref{eq:mean}. The bound is uniform over metrics, so it survives
+taking a supremum.
+\end{proof}
+
+\begin{corollary}\label{cor:concrete}
+$D_{\Un}(6,3,9)\le126/65<1999/1000\le D_{\FG}(6,3,9)=2$.
+\end{corollary}
+\begin{proof}
+Here $A=25/24$, $\alpha=3/5$, $\beta=1$. The resulting deduction
+from $2$ is $4/65$. Apply \eqref{eq:six} and let $\varepsilon$
+tend to zero in \eqref{eq:construct} for the last equality, using
+fairness as verified below.
+\end{proof}
+
+\section{Fair Greedy Capture below its threshold}
+
+We give a quantitative argument that works even for history-dependent
+choices among eligible blocks. Fix a deterministic policy for these
+choices. The resulting tree has depth $k$ and branching factor $b$.
+All $S=b^k$ leaves give distinct panels. At the first divergence the two
+paths pick different agents in the same block, which is then removed.
+Each leaf thus has probability $1/S$. Conditional on any history,
+each remaining agent has probability $1/b$ of eventual selection.
+This follows by induction on the remaining number of blocks, considering
+whether the agent is in the next block. In particular the rule is fair.
+
+We use two features of this tree.
+\begin{enumerate}
+\item For any distinct $i,j$ there is a supported panel containing $i$
+and excluding $j$. Follow a path to the first block meeting the pair.
+If it contains $i$, select $i$ and, if necessary, avoid $j$ later.
+If only $j$ is in that block, avoid $j$ and select $i$ later.
+The conditional probabilities above justify the later choices.
+\item In the graph joining agents that appear together on some supported
+panel, the diameter is at most two. Every agent in the first block
+can occur with every agent outside it by conditional fairness.
+Both sides of this complete bipartite subgraph are nonempty.
+\end{enumerate}
+
+Suppose $m\le S$ and let $M$ be the largest $\delta_P$ on the support.
+Here $\rho=b-1\ge1$. By Lemma~\ref{lem:repeat}, some agent $h$
+has $r_h\le M$, since otherwise all $S$ panels would need
+distinct winners different from $o$. For any supported $P$ and any two
+distinct $i,j\in P$, use the first feature to find $Q$ for
+\eqref{eq:two}. The sum of the two errors at each panel is at most $M$
+by \eqref{eq:delta}. Hence
+\[
+ r_i+r_j\le D_P+M\le 2u_P/k+M .
+\]
+For any $v\in P$, average over pairs in $P\setminus\{v\}$, using
+$k\ge3$. This gives
+\[
+ \frac{2(u_P-r_v)}{k-1}\le \frac{2u_P}{k}+M,
+ \qquad u_P\le k r_v+\frac{k(k-1)}{2}M .
+\]
+Consequently any neighbor of an agent of radius at most $x$ has
+radius at most $f(x)=kx+k(k-1)M/2$. By the second feature all radii
+are at most $f(f(M))=c_k M$, where $c_k=k^2+k(k^2-1)/2$.
+It follows that $R\le n c_k M$ and
+$\E_{\FG}\delta_P\ge M/S$. By \eqref{eq:mean},
+\[
+ D_{\FG}(n,k,m)\le H-\frac{1}{n c_k S}.
+\]
+The bound is independent of the deterministic policy. A randomized policy
+can sample its choices for all histories in advance, independently of the
+uniform draws within blocks. Averaging preserves the bound.
+Together with the constructions in Section~\ref{sec:construction}
+and Theorem~\ref{thm:uniform}, this proves Theorem~\ref{thm:main}.
+
+\section{When the alternatives are the agents}
+
+In the empirical comparison in \cite[\S7]{CMP}, the candidates are
+the agents themselves. The reversal persists under this restriction.
+Take the following points in the Manhattan plane. The final two rows
+count how often each point minimizes the panel cost among the indicated
+panels.
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Agent & 0&1&2&3&4&5\\
+\midrule
+$x$ &20&22&4&9&8&19\\
+$y$ &19&19&12&12&26&6\\
+Social cost &76&84&92&74&104&98\\
+Wins among all triples &6&0&0&8&2&4\\
+Wins among transversals &0&0&0&2&2&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+With three seats, the unique closest remaining pairs in order are
+$01$, $23$, $45$, at distances $2,5,31$. Each transversal thus has
+probability $1/8$. For a direct check, in lexicographic order of
+the triples, the unique minimizers are
+\[
+ 0,0,0,0,3,4,5,3,5,0,3,4,5,3,5,0,3,3,3,3 .
+\]
+They are obtained by summing, for each candidate $j$, the entries
+of row $j$ in the three selected columns of the distance matrix
+\[
+ \begin{pmatrix}
+ 0&2&23&18&19&14\\
+ 2&0&25&20&21&16\\
+ 23&25&0&5&18&21\\
+ 18&20&5&0&15&16\\
+ 19&21&18&15&0&31\\
+ 14&16&21&16&31&0
+ \end{pmatrix}.
+\]
+Consequently the ratios are $748/(8\cdot74)=187/148$ for $\FG$
+and $1648/(20\cdot74)=206/185$ for $\Un$, a difference of $3/20$.
+This is a comparison on a single instance with $C=N$.
+
+\section{Verification}\label{sec:verification}
+
+The Lean~4 files check the integer metric in \eqref{eq:six},
+the first capture radius, all reachable balls, the resulting panels,
+unique minimization, and both cost computations. They also prove a
+weaker universal bound sufficient for the worst-case separation.
+For clarity, here is the exact argument formalized for that bound.
+
+Let $J$ be the sum of all twenty uniform slacks at $(6,3,9)$.
+Each error is at most $J$ because $\rho=1$.
+Two panels share a winner, so an agent $h$ in their symmetric difference
+has $r_h\le J$. For any $i\ne h$ choose $j$ distinct from both,
+$P=\{h,i,j\}$, and a triple $Q$ containing $i$ but excluding $j$.
+Equations \eqref{eq:two} and \eqref{eq:radius} give
+\[
+ 2(r_i+r_j)\le\tfrac43(r_h+r_i+r_j)+4J,
+ \qquad r_i\le 2r_h+6J\le8J .
+\]
+Hence $R\le48J$, and \eqref{eq:mean} yields
+$L_{\Un}\le 2-1/960=1919/960$.
+This falls short of the exhibited $\FG$ ratio by $1/24000$.
+The Python replay checks both examples with exact arithmetic and
+tests the swap counts for $3\le k<n\le10$. The general threshold
+proof and the sharper uniform estimate are mathematical proofs in
+the preceding sections.
+
+\begin{thebibliography}{9}
+\bibitem{CMP}
+I. Caragiannis, E. Micha and J. Peters.
+\href{https://proceedings.mlr.press/v235/caragiannis24a.html}{Can a Few Decide for Many? The Metric Distortion of Sortition}.
+In \emph{Proceedings of the 41st International Conference on Machine Learning},
+PMLR 235, 5660--5679, 2024.
+\bibitem{EM}
+S. Ebadian and E. Micha.
+\href{https://www.ifaamas.org/Proceedings/aamas2025/pdfs/p667.pdf}{Boosting Sortition via Proportional Representation}.
+In \emph{Proceedings of the 24th International Conference on Autonomous
+Agents and Multiagent Systems}, 667--675, 2025.
+\end{thebibliography}
+\end{document}
