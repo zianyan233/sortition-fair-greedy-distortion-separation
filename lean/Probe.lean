@@ -1,6 +1,6 @@
 module
 
-public import Sortition.Witness
+import Sortition.Witness
 
 #print axioms Sortition.metricBound
 #print axioms Sortition.Witness.separated

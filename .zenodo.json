@@ -1,0 +1,21 @@
+{
+  "title": "When Fair Greedy Capture Has Higher Distortion than Uniform Sortition",
+  "description": "<p>With six agents, three seats and nine alternatives, Fair Greedy Capture attains ex-ante distortion 1999/1000 on an explicit metric. Uniform selection has distortion at most 126/65 on every instance of those sizes. The paper also determines the minimum alternative counts needed for the general fair bound to be tight.</p><p>The reversal concerns both a single instance and the supremum over metrics at fixed counts. It does not address the separate ex-post distortion question or change the bound with an unrestricted number of alternatives. Source: Caragiannis, Micha and Peters, ICML 2024, section 8, PDF page 9.</p><p>Mixed open licenses: the software and verification artifacts are MIT; the manuscript (paper/main.tex and paper/main.pdf) is CC BY 4.0. See LICENSE. Other (Open) is a record-level label, not a new license grant.</p><p>Lean 4.33.1 checks the 6/3/9 witness, all eligible panels and a separating uniform ceiling of 1919/960. The sharper 126/65 and general thresholds are proved on paper. AI tools assisted research, writing, formalization and independent internal checks; this was not external peer review.</p>",
+  "creators": [
+    {
+      "name": "Wang, Yuanhongde",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "other-open",
+  "version": "1.0.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://proceedings.mlr.press/v235/caragiannis24a.html",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}

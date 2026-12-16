@@ -1,9 +1,14 @@
-STATUS: SOLVED
+# Reproduction and scope
 
-The [ICML 2024 §8 comparison](TARGET.md) has a negative answer. With six agents, three seats and nine alternatives, Fair Greedy Capture has ratio 1999/1000 on a metric where uniform selection has ratio 3499/2500. Even the supremum for uniform selection at those counts is below the exhibited Fair Greedy Capture ratio.
+For six agents, three seats and nine alternatives, the [paper](paper/main.pdf) exhibits a strict, tie-independent reversal. The Lean 4.33.1 proofs establish the metric, panel selection support, unique decisions and separating uniform ceiling 1919/960. All 15 [axiom probes](lean/axioms.log) use only standard axioms. The stronger 126/65 bound, general alternative thresholds and six-point Manhattan example are paper proofs. The exact standard-library Python replay enumerates metric triples, legal capture histories, panels and minimizers, then verifies the swap incidence counts for 3 ≤ k < n ≤ 10.
 
-The [paper](paper/main.pdf) proves a 126/65 uniform upper bound at those counts and determines the exact number of alternatives needed to reach the fair upper bound for uniform selection with 3 ≤ k < n and Fair Greedy Capture with n = bk, b ≥ 2 and k ≥ 3. A separate example uses the agents as alternatives.
+From the repository root:
 
-The [locked Lean 4.35.0 and Mathlib build](lean/build.log) passed with zero errors, zero warnings and zero proof placeholders. All 15 audited declarations use only standard axioms. Lean checks the six-agent counterexample and a universal bound of 1919/960 at the same counts, sufficient for strict worst-case separation. The sharper estimate and general threshold theorem are proved in the manuscript.
+```sh
+python3 -I -B verification/verify.py
+(cd lean && lake exe cache get)
+bash lean/verify.sh
+(cd paper && pdflatex -halt-on-error main.tex && pdflatex -halt-on-error main.tex)
+```
 
-The [exact Python replay](verify.log) passed and reproduced byte for byte. See the [adversarial review](REVIEW.md) and [reproduction instructions](README.md). This is an independent preprint. The search for prior resolutions is documented in the target record and cannot establish priority conclusively.
+The manuscript is not externally peer reviewed.

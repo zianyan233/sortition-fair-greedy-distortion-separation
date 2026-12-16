@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the preprint when using these results or their verification files."
+message: "If you use this preprint, please cite it as follows."
 title: "When Fair Greedy Capture Has Higher Distortion than Uniform Sortition"
 type: software
 authors:
@@ -7,19 +7,17 @@ authors:
     given-names: Yuanhongde
     orcid: "https://orcid.org/0009-0002-0915-1481"
 version: "1.0.0"
+date-released: 2026-12-15
 license: MIT
-keywords:
-  - metric distortion
-  - sortition
-  - fair greedy capture
-  - Lean 4
-preferred-citation:
-  type: unpublished
-  title: "When Fair Greedy Capture Has Higher Distortion than Uniform Sortition"
-  authors:
-    - family-names: Wang
-      given-names: Yuanhongde
-      orcid: "https://orcid.org/0009-0002-0915-1481"
-  year: 2026
-  month: 12
-  notes: "Independent preprint, December 15, 2026. Manuscript licensed under CC BY 4.0."
+references:
+  - type: conference-paper
+    title: "Can a Few Decide for Many? The Metric Distortion of Sortition"
+    authors:
+      - family-names: Caragiannis
+        given-names: Ioannis
+      - family-names: Micha
+        given-names: Evi
+      - family-names: Peters
+        given-names: Jannik
+    year: 2024
+    url: "https://proceedings.mlr.press/v235/caragiannis24a.html"
