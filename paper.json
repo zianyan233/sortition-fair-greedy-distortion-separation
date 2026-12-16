@@ -20,5 +20,6 @@
     }
   ],
   "verification": "Lean 4.33.1 checks the 6/3/9 witness, all eligible panels and a separating uniform ceiling of 1919/960. The sharper 126/65 and general thresholds are proved on paper.",
-  "aiDisclosure": "AI tools assisted research, writing, formalization and independent internal checks; this was not external peer review."
+  "aiDisclosure": "AI tools assisted research, writing, formalization and independent internal checks; this was not external peer review.",
+  "zenodoDoi": "10.5281/zenodo.25265346"
 }
